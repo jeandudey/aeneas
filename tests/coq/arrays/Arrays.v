@@ -24,6 +24,10 @@ Axiom core_panicking_panic_in_cleanup : result Never.
     Visibility: public *)
 Inductive AB_t := | AB_A : AB_t | AB_B : AB_t.
 
+Global Instance AB_t_Discriminant : Discriminant AB_t isize := {|
+  read_discriminant x := match x with | AB_A => 0%isize | AB_B => 1%isize end
+|}.
+
 (** [arrays::incr]:
     Source: 'tests/src/arrays.rs', lines 13:0-15:1
     Visibility: public *)

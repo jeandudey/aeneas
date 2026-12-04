@@ -56,6 +56,16 @@ Inductive VariantsTest_t :=
 | VariantsTest_ThirdVariant : VariantsTest_t
 .
 
+Global Instance VariantsTest_t_Discriminant : Discriminant VariantsTest_t isize
+  := {|
+  read_discriminant x :=
+    match x with
+    | VariantsTest_Variant1 => 0%isize
+    | VariantsTest_SecondVariant => 1%isize
+    | VariantsTest_ThirdVariant => 2%isize
+    end
+|}.
+
 (** [rename_attribute::Foo]
     Source: 'tests/src/rename_attribute.rs', lines 46:0-49:1 *)
 Record StructTest_t := mkStructTest_t { structTest_FieldTest : u32; }.

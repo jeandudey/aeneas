@@ -522,6 +522,21 @@ Definition core_num_I64_MAX   := i64_max %i64.
 Definition core_num_I128_MAX  := i128_max %i128.
 Axiom core_num_Isize_MAX : isize. (** TODO *)
 
+(*** Discriminants *)
+
+(** This typeclass models the discriminant reads which sometimes happen in Rust
+    (for instance in derived implementations of [PartialEq], or in casts like
+    [e as u8]). Aeneas generates an instance for every enumeration, except for
+    the builtin ones, whose instances are defined below. The mode states that
+    the type of the discriminant is determined by the type of the enumeration. *)
+Class Discriminant (A B : Type) := { read_discriminant : A -> B }.
+Global Hint Mode Discriminant + - : typeclass_instances.
+
+(** [core::option::Option] *)
+Global Instance option_Discriminant {T : Type} : Discriminant (option T) isize := {|
+  read_discriminant x := match x with | None => 0%isize | Some _ => 1%isize end
+|}.
+
 (*** core *)
 
 (** Trait declaration: [core::clone::Clone] *)

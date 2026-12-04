@@ -21,12 +21,12 @@ set_option maxRecDepth 2048
 namespace discriminant
 
 /-- [discriminant::EmptyEnum]
-    Source: 'tests/src/discriminant.rs', lines 4:0-4:21
+    Source: 'tests/src/discriminant.rs', lines 5:0-5:21
     Visibility: public -/
 inductive EmptyEnum where
 
 /-- [discriminant::AlertLevel]
-    Source: 'tests/src/discriminant.rs', lines 7:0-10:1
+    Source: 'tests/src/discriminant.rs', lines 8:0-11:1
     Visibility: public -/
 @[discriminant isize]
 inductive AlertLevel where
@@ -34,7 +34,7 @@ inductive AlertLevel where
 | Fatal : AlertLevel
 
 /-- [discriminant::{impl core::cmp::PartialEq<discriminant::AlertLevel> for discriminant::AlertLevel}::eq]:
-    Source: 'tests/src/discriminant.rs', lines 6:9-6:18
+    Source: 'tests/src/discriminant.rs', lines 7:9-7:18
     Visibility: public -/
 def AlertLevel.Insts.CoreCmpPartialEqAlertLevel.eq
   (self : AlertLevel) (other : AlertLevel) : Result Bool := do
@@ -43,7 +43,7 @@ def AlertLevel.Insts.CoreCmpPartialEqAlertLevel.eq
   ok (self1 = other1)
 
 /-- Trait implementation: [discriminant::{impl core::cmp::PartialEq<discriminant::AlertLevel> for discriminant::AlertLevel}]
-    Source: 'tests/src/discriminant.rs', lines 6:9-6:18 -/
+    Source: 'tests/src/discriminant.rs', lines 7:9-7:18 -/
 @[reducible]
 def AlertLevel.Insts.CoreCmpPartialEqAlertLevel : core.cmp.PartialEq AlertLevel
   AlertLevel := {
@@ -51,14 +51,14 @@ def AlertLevel.Insts.CoreCmpPartialEqAlertLevel : core.cmp.PartialEq AlertLevel
 }
 
 /-- Trait implementation: [discriminant::{impl core::marker::StructuralPartialEq for discriminant::AlertLevel}]
-    Source: 'tests/src/discriminant.rs', lines 6:9-6:18 -/
+    Source: 'tests/src/discriminant.rs', lines 7:9-7:18 -/
 @[reducible]
 def AlertLevel.Insts.CoreMarkerStructuralPartialEq :
   core.marker.StructuralPartialEq AlertLevel := {
 }
 
 /-- [discriminant::AlertLevelU8]
-    Source: 'tests/src/discriminant.rs', lines 14:0-17:1
+    Source: 'tests/src/discriminant.rs', lines 15:0-18:1
     Visibility: public -/
 @[discriminant u8 [1,2]]
 inductive AlertLevelU8 where
@@ -66,7 +66,7 @@ inductive AlertLevelU8 where
 | Fatal : AlertLevelU8
 
 /-- [discriminant::{impl core::cmp::PartialEq<discriminant::AlertLevelU8> for discriminant::AlertLevelU8}::eq]:
-    Source: 'tests/src/discriminant.rs', lines 12:9-12:18
+    Source: 'tests/src/discriminant.rs', lines 13:9-13:18
     Visibility: public -/
 def AlertLevelU8.Insts.CoreCmpPartialEqAlertLevelU8.eq
   (self : AlertLevelU8) (other : AlertLevelU8) : Result Bool := do
@@ -75,7 +75,7 @@ def AlertLevelU8.Insts.CoreCmpPartialEqAlertLevelU8.eq
   ok (self1 = other1)
 
 /-- Trait implementation: [discriminant::{impl core::cmp::PartialEq<discriminant::AlertLevelU8> for discriminant::AlertLevelU8}]
-    Source: 'tests/src/discriminant.rs', lines 12:9-12:18 -/
+    Source: 'tests/src/discriminant.rs', lines 13:9-13:18 -/
 @[reducible]
 def AlertLevelU8.Insts.CoreCmpPartialEqAlertLevelU8 : core.cmp.PartialEq
   AlertLevelU8 AlertLevelU8 := {
@@ -83,10 +83,119 @@ def AlertLevelU8.Insts.CoreCmpPartialEqAlertLevelU8 : core.cmp.PartialEq
 }
 
 /-- Trait implementation: [discriminant::{impl core::marker::StructuralPartialEq for discriminant::AlertLevelU8}]
-    Source: 'tests/src/discriminant.rs', lines 12:9-12:18 -/
+    Source: 'tests/src/discriminant.rs', lines 13:9-13:18 -/
 @[reducible]
 def AlertLevelU8.Insts.CoreMarkerStructuralPartialEq :
   core.marker.StructuralPartialEq AlertLevelU8 := {
 }
+
+/-- [discriminant::Shape]
+    Source: 'tests/src/discriminant.rs', lines 21:0-25:1
+    Visibility: public -/
+@[discriminant isize]
+inductive Shape where
+| Dot : Shape
+| Line : Std.U32 → Shape
+| Rect : Std.U32 → Std.U32 → Shape
+
+/-- [discriminant::{impl core::cmp::PartialEq<discriminant::Shape> for discriminant::Shape}::eq]:
+    Source: 'tests/src/discriminant.rs', lines 20:9-20:18
+    Visibility: public -/
+def Shape.Insts.CoreCmpPartialEqShape.eq
+  (self : Shape) (other : Shape) : Result Bool := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  if self1 = other1
+  then
+    match self with
+    | Shape.Dot => ok true
+    | Shape.Line __self_0 =>
+      match other with
+      | Shape.Dot => ok true
+      | Shape.Line __arg1_0 =>
+        lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+      | Shape.Rect _ _ => ok true
+    | Shape.Rect __self_0 __self_1 =>
+      match other with
+      | Shape.Dot => ok true
+      | Shape.Line _ => ok true
+      | Shape.Rect __arg1_0 __arg1_1 =>
+        let b ← lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+        if b
+        then lift (core.cmp.impls.PartialEqU32.eq __self_1 __arg1_1)
+        else ok false
+  else ok false
+
+/-- Trait implementation: [discriminant::{impl core::cmp::PartialEq<discriminant::Shape> for discriminant::Shape}]
+    Source: 'tests/src/discriminant.rs', lines 20:9-20:18 -/
+@[reducible]
+def Shape.Insts.CoreCmpPartialEqShape : core.cmp.PartialEq Shape Shape := {
+  eq := Shape.Insts.CoreCmpPartialEqShape.eq
+}
+
+/-- Trait implementation: [discriminant::{impl core::marker::StructuralPartialEq for discriminant::Shape}]
+    Source: 'tests/src/discriminant.rs', lines 20:9-20:18 -/
+@[reducible]
+def Shape.Insts.CoreMarkerStructuralPartialEq : core.marker.StructuralPartialEq
+  Shape := {
+}
+
+/-- [discriminant::Either]
+    Source: 'tests/src/discriminant.rs', lines 28:0-31:1
+    Visibility: public -/
+@[discriminant isize]
+inductive Either (T : Type _) where
+| Left : T → Either T
+| Right : T → Either T
+
+/-- [discriminant::{impl core::cmp::PartialEq<discriminant::Either<T>> for discriminant::Either<T>}::eq]:
+    Source: 'tests/src/discriminant.rs', lines 27:9-27:18
+    Visibility: public -/
+def Either.Insts.CoreCmpPartialEqEither.eq
+  {T : Type _} (corecmpPartialEqInst : core.cmp.PartialEq T T)
+  (self : Either T) (other : Either T) :
+  Result Bool
+  := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  if self1 = other1
+  then
+    match self with
+    | Either.Left __self_0 =>
+      match other with
+      | Either.Left __arg1_0 =>
+        core.cmp.impls.PartialEqShared.eq corecmpPartialEqInst __self_0
+          __arg1_0
+      | Either.Right _ => fail panic
+    | Either.Right __self_0 =>
+      match other with
+      | Either.Left _ => fail panic
+      | Either.Right __arg1_0 =>
+        core.cmp.impls.PartialEqShared.eq corecmpPartialEqInst __self_0
+          __arg1_0
+  else ok false
+
+/-- Trait implementation: [discriminant::{impl core::cmp::PartialEq<discriminant::Either<T>> for discriminant::Either<T>}]
+    Source: 'tests/src/discriminant.rs', lines 27:9-27:18 -/
+@[reducible]
+def Either.Insts.CoreCmpPartialEqEither {T : Type _} (corecmpPartialEqInst :
+  core.cmp.PartialEq T T) : core.cmp.PartialEq (Either T) (Either T) := {
+  eq := Either.Insts.CoreCmpPartialEqEither.eq corecmpPartialEqInst
+}
+
+/-- Trait implementation: [discriminant::{impl core::marker::StructuralPartialEq for discriminant::Either<T>}]
+    Source: 'tests/src/discriminant.rs', lines 27:9-27:18 -/
+@[reducible]
+def Either.Insts.CoreMarkerStructuralPartialEq {T : Type _}
+  (corecmpPartialEqInst : core.cmp.PartialEq T T) :
+  core.marker.StructuralPartialEq (Either T) := {
+}
+
+/-- [discriminant::alert_level_u8_to_u8]:
+    Source: 'tests/src/discriminant.rs', lines 33:0-35:1
+    Visibility: public -/
+def alert_level_u8_to_u8 (x : AlertLevelU8) : Result Std.U8 := do
+  let x1 := read_discriminant x
+  ok (UScalar.cast .U8 x1)
 
 end discriminant

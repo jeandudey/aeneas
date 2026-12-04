@@ -25,6 +25,15 @@ Inductive core_result_Result_t (T : Type) (E : Type) :=
 Arguments Core_result_Result_Ok { _ } { _ }.
 Arguments Core_result_Result_Err { _ } { _ }.
 
+Global Instance core_result_Result_t_Discriminant {T : Type} {E : Type} :
+  Discriminant (core_result_Result_t T E) isize := {|
+  read_discriminant x :=
+    match x with
+    | Core_result_Result_Ok _ => 0%isize
+    | Core_result_Result_Err _ => 1%isize
+    end
+|}.
+
 (** Trait declaration: [traits::BoolTrait]
     Source: 'tests/src/traits.rs', lines 3:0-11:1
     Visibility: public *)

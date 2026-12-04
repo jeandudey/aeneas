@@ -80,6 +80,12 @@ Inductive CList_t (T : Type) :=
 Arguments CList_CCons { _ }.
 Arguments CList_CNil { _ }.
 
+Global Instance CList_t_Discriminant {T : Type} : Discriminant (CList_t T)
+  isize := {|
+  read_discriminant x :=
+    match x with | CList_CCons _ _ => 0%isize | CList_CNil => 1%isize end
+|}.
+
 (** [demo::list_nth]:
     Source: 'tests/src/demo.rs', lines 42:0-55:1
     Visibility: public *)

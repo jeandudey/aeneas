@@ -6,6 +6,7 @@
 Bitwise.v 
 BlanketImpl.v 
 Constants.v 
+Discriminant.v 
 Issue194RecursiveStructProjector.v 
 Issue270LoopList.v 
 NoNestedBorrows.v 

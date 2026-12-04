@@ -19,6 +19,12 @@ Inductive List_t (T : Type) :=
 Arguments List_Cons { _ }.
 Arguments List_Nil { _ }.
 
+Global Instance List_t_Discriminant {T : Type} : Discriminant (List_t T) isize
+  := {|
+  read_discriminant x :=
+    match x with | List_Cons _ _ => 0%isize | List_Nil => 1%isize end
+|}.
+
 (** [issue_270_loop_list::foo]: loop 0:
     Source: 'tests/src/issue-270-loop-list.rs', lines 10:8-12:9 *)
 Fixpoint foo_loop (t : List_t (List_t u8)) : result unit :=

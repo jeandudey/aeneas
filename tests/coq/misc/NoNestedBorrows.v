@@ -67,6 +67,12 @@ Inductive List_t (T : Type) :=
 Arguments List_Cons { _ }.
 Arguments List_Nil { _ }.
 
+Global Instance List_t_Discriminant {T : Type} : Discriminant (List_t T) isize
+  := {|
+  read_discriminant x :=
+    match x with | List_Cons _ _ => 0%isize | List_Nil => 1%isize end
+|}.
+
 (** [no_nested_borrows::One]
     Source: 'tests/src/no_nested_borrows.rs', lines 23:0-25:1
     Visibility: public *)
@@ -74,15 +80,29 @@ Inductive One_t (T1 : Type) := | One_One : T1 -> One_t T1.
 
 Arguments One_One { _ }.
 
+Global Instance One_t_Discriminant {T1 : Type} : Discriminant (One_t T1) isize
+  := {|
+  read_discriminant x := match x with | One_One _ => 0%isize end
+|}.
+
 (** [no_nested_borrows::EmptyEnum]
     Source: 'tests/src/no_nested_borrows.rs', lines 29:0-31:1
     Visibility: public *)
 Inductive EmptyEnum_t := | EmptyEnum_Empty : EmptyEnum_t.
 
+Global Instance EmptyEnum_t_Discriminant : Discriminant EmptyEnum_t isize := {|
+  read_discriminant x := match x with | EmptyEnum_Empty => 0%isize end
+|}.
+
 (** [no_nested_borrows::Enum]
     Source: 'tests/src/no_nested_borrows.rs', lines 35:0-38:1
     Visibility: public *)
 Inductive Enum_t := | Enum_Variant1 : Enum_t | Enum_Variant2 : Enum_t.
+
+Global Instance Enum_t_Discriminant : Discriminant Enum_t isize := {|
+  read_discriminant x :=
+    match x with | Enum_Variant1 => 0%isize | Enum_Variant2 => 1%isize end
+|}.
 
 (** [no_nested_borrows::EmptyStruct]
     Source: 'tests/src/no_nested_borrows.rs', lines 42:0-42:25
@@ -99,6 +119,12 @@ Inductive Sum_t (T1 : Type) (T2 : Type) :=
 
 Arguments Sum_Left { _ } { _ }.
 Arguments Sum_Right { _ } { _ }.
+
+Global Instance Sum_t_Discriminant {T1 : Type} {T2 : Type} : Discriminant
+  (Sum_t T1 T2) isize := {|
+  read_discriminant x :=
+    match x with | Sum_Left _ => 0%isize | Sum_Right _ => 1%isize end
+|}.
 
 (** [no_nested_borrows::cast_u32_to_i32]:
     Source: 'tests/src/no_nested_borrows.rs', lines 49:0-51:1
@@ -314,8 +340,20 @@ with NodeElem_t (T : Type) :=
 Arguments Tree_Leaf { _ }.
 Arguments Tree_Node { _ }.
 
+Global Instance Tree_t_Discriminant {T : Type} : Discriminant (Tree_t T) isize
+  := {|
+  read_discriminant x :=
+    match x with | Tree_Leaf _ => 0%isize | Tree_Node _ _ _ => 1%isize end
+|}.
+
 Arguments NodeElem_Cons { _ }.
 Arguments NodeElem_Nil { _ }.
+
+Global Instance NodeElem_t_Discriminant {T : Type} : Discriminant (NodeElem_t
+  T) isize := {|
+  read_discriminant x :=
+    match x with | NodeElem_Cons _ _ => 0%isize | NodeElem_Nil => 1%isize end
+|}.
 
 (** [no_nested_borrows::list_length]:
     Source: 'tests/src/no_nested_borrows.rs', lines 272:0-277:1

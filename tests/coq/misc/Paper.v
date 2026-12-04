@@ -78,6 +78,12 @@ Inductive List_t (T : Type) :=
 Arguments List_Cons { _ }.
 Arguments List_Nil { _ }.
 
+Global Instance List_t_Discriminant {T : Type} : Discriminant (List_t T) isize
+  := {|
+  read_discriminant x :=
+    match x with | List_Cons _ _ => 0%isize | List_Nil => 1%isize end
+|}.
+
 (** [paper::list_nth_mut]:
     Source: 'tests/src/paper.rs', lines 47:0-60:1
     Visibility: public *)
